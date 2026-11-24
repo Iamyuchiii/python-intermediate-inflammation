@@ -11,19 +11,18 @@ import numpy as np
 import json
 
 
-def load_json(filename):
-    """Load a numpy array from a JSON document.
+def load_json(filename: str) -> np.ndarray:
+    """Load a Numpy array from csv
 
-    Expected format:
-    [
-        {
-            "observations": [0, 1]
-        },
-        {
-            "observations": [0, 2]
-        }
-    ]
-    :param filename: Filename of CSV to load
+    Parameters
+    ----------
+    filename : str
+        path to the csv file
+
+    Returns
+    -------
+    np.ndarray
+        2D array of inflammation data
     """
     with open(filename, "r", encoding="utf-8") as file:
         data_as_json = json.load(file)
